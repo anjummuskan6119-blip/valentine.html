@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine 💖</title>
+<style>
+/* Body & theme */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Balloon animation */
+.balloon {
+  position: absolute;
+  width: 40px;
+  height: 60px;
+  background: pink;
+  border-radius: 50% 50% 50% 50%;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh);}
+  100% {transform: translateY(-20vh);}
+}
+
+/* Pages */
+.page {
+  display: none;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.page.active { display: block; }
+
+h1 { color: #ff4d6d; font-size: 1.8em; }
+
+input {
+  padding: 10px;
+  width: 80%;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 15px;
+  text-align: center;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#noBtn {
+  background: #999;
+  position: absolute;
+}
+
+.hearts {
+  font-size: 30px;
+  margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+  .page { width: 95%; padding: 20px; }
+  input { width: 90%; font-size: 14px; }
+  button { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Add audio -->
+<audio id="bgMusic" autoplay>
+  <source src=""C:\Users\anjum\Downloads\hasi.mp3.mp3"" type="audio/mpeg">
+</audio>
+
+<!-- Floating Balloons -->
+<div class="balloon" style="left:10%; animation-duration:7s;"></div>
+<div class="balloon" style="left:25%; background:pink; animation-duration:9s;"></div>
+<div class="balloon" style="left:50%; background:#ff6666; animation-duration:8s;"></div>
+<div class="balloon" style="left:70%; background:#ff99cc; animation-duration:10s;"></div>
+<div class="balloon" style="left:85%; background:red; animation-duration:11s;"></div>
+
+<!-- Page 1: Enter your name -->
+<div class="page active" id="page1">
+  <h1>Hey 💕</h1>
+  <p>Enter your name:</p>
+  <input id="hisName" placeholder="Type here..." value="Putta">
+  <br>
+  <button onclick="nextPage(2)">Next 💌</button>
+</div>
+
+<!-- Page 2: Enter girlfriend name -->
+<div class="page" id="page2">
+  <h1>Sweet 💖</h1>
+  <p>Enter your girlfriend's name:</p>
+  <input id="herName" placeholder="Type here..." value="Alina">
+  <br>
+  <button onclick="nextPage(3)">Next 💕</button>
+</div>
+
+<!-- Page 3: Valentine message -->
+<div class="page" id="page3">
+  <h1>💌 Valentine Message 💌</h1>
+  <p id="message"></p>
+  <button onclick="nextPage(4)">Continue 💘</button>
+</div>
+
+<!-- Page 4: Will you be my Valentine -->
+<div class="page" id="page4">
+  <h1>Will you be my Valentine? 💖</h1>
+  <button onclick="nextPage(5)">YES 😍</button>
+  <button id="noBtn">NO 🙈</button>
+</div>
+
+<!-- Page 5: Celebration -->
+<div class="page" id="page5">
+  <h1>🎉 He Said YES! 🎉</h1>
+  <p>Happy Valentine’s Day 💖💐</p>
+  <div class="hearts">❤️ 💕 💖 💘 💝</div>
+  <p>Love is in the air 🎈🎈🎈</p>
+</div>
+
+<script>
+// Page navigation
+function nextPage(num) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + num).classList.add('active');
+
+  if(num === 3) {
+    const his = document.getElementById('hisName').value;
+    const her = document.getElementById('herName').value;
+    document.getElementById('message').innerText = 
+      `Dear ${his}, 💕\n\n${her} has something special to ask you.\nMy jaan, Putta 💕 may Allah always keep you safe, happy, and close to my heart 🤍 May He fill your life with peace, success, and endless love 🌸 I pray that every dream you carry comes true and every hardship turns into ease 🌈 May our bond grow stronger with trust, respect, and understanding 💫
+
+Ya Allah, mere Putta ko hamesha khush rakhna، uski zindagi ko apni rehmat aur barkat se bhar dena 🤲
+Usse sehat، sukoon aur kamyabi ata farmaana، aur hamare rishte ko hamesha mohabbat aur wafadari se jor kar rakhna 💖
+Ameen ✨🤍`;
+  }
+}
+
+// Move NO button
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('mouseover', () => {
+  noBtn.style.left = Math.random() * 70 + '%';
+  noBtn.style.top = Math.random() * 60 + '%';
+});
+</script>
+
+</body>
+</html>
